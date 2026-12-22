@@ -25,7 +25,9 @@ trait MetaActionsTrait
             "property" => ["nullable", "string", "max:50"],
         ];
         if (isset($this->metaPage)) {
-            $rules["metaPage"] = ["required", "string", "max:250"];
+            $rules["metaPage"] = empty($this->metaId)
+                ? ["required", "string", "max:250"]
+                : ["nullable", "string", "max:250"];
         }
         return $rules;
     }
@@ -81,30 +83,23 @@ trait MetaActionsTrait
     {
         $this->resetFields();
         $this->metaId = $metaId;
-        // Найти тег
         $meta = $this->findMeta();
         if (! $meta) return;
-        // Проверить авторизацию
-        $check = $this->checkAuth("update", $meta);
-        if (! $check) return;
+        if (! $this->checkAuth("update", $meta)) return;
 
-        $this->name = $meta->name;
-        $this->content = $meta->content;
-        $this->property = $meta->property;
-        $this->separated = $meta->separated ? true : false;
+        $this->name = (string) $meta->name;
+        $this->content = (string) $meta->content;
+        $this->property = (string) $meta->property;
+        $this->separated = (bool) $meta->separated;
 
         $this->displayData = true;
     }
 
     public function update(): void
     {
-        // Найти тег
         $meta = $this->findMeta();
         if (! $meta) return;
-        // Проверить авторизацию
-        $check = $this->checkAuth("update", $meta);
-        if (! $check) return;
-        // Валидация
+        if (! $this->checkAuth("update", $meta)) return;
         $this->validate();
         $meta->update([
             "name" => $this->name,
@@ -127,12 +122,9 @@ trait MetaActionsTrait
     {
         $this->resetFields();
         $this->metaId = $metaId;
-        // Найти тег
         $meta = $this->findMeta();
         if (! $meta) return;
-        // Проверить авторизацию
-        $check = $this->checkAuth("delete", $meta);
-        if (! $check) return;
+        if (! $this->checkAuth("delete", $meta)) return;
 
         $this->displayDelete = true;
     }
@@ -145,12 +137,9 @@ trait MetaActionsTrait
 
     public function confirmDelete(): void
     {
-        // Найти тег
         $meta = $this->findMeta();
         if (! $meta) return;
-        // Проверить авторизацию
-        $check = $this->checkAuth("delete", $meta);
-        if (! $check) return;
+        if (! $this->checkAuth("delete", $meta)) return;
 
         $meta->delete();
         session()->flash("metas-success", __("Meta tag successfully deleted"));

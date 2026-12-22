@@ -22,7 +22,7 @@ class PageWire extends Component
         $metas = $metaModelClass::query()
             ->whereNotNull("page")
             ->when($this->filterPage, fn ($query) => $query->where("page", $this->filterPage))
-            ->orderByRaw("CASE WHEN `name` LIKE 'og:%' THEN 1 ELSE 0 END")
+            ->orderBy("page")
             ->orderBy("name")
             ->get()
             ->groupBy("page");

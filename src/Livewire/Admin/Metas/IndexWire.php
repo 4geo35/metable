@@ -22,7 +22,6 @@ class IndexWire extends Component
             ->select("id", "name", "content", "property", "separated")
             ->where("metable_id", $this->model->id)
             ->where("metable_type", $this->model::class)
-            ->orderByRaw("CASE WHEN `name` LIKE 'og:%' THEN 1 ELSE 0 END")
             ->orderBy("name")
             ->get();
         return view('ma::livewire.admin.metas.index-wire', compact("metas"));
