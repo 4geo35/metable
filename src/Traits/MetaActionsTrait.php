@@ -19,11 +19,15 @@ trait MetaActionsTrait
 
     public function rules(): array
     {
-        return [
+        $rules = [
             "name" => ["required", "string", "max:50"],
             "content" => ["required", "string"],
             "property" => ["nullable", "string", "max:50"],
         ];
+        if (isset($this->metaPage)) {
+            $rules["metaPage"] = ["required", "string", "max:250"];
+        }
+        return $rules;
     }
 
     public function validationAttributes(): array
@@ -31,8 +35,46 @@ trait MetaActionsTrait
         return [
             "name" => "Name",
             "content" => "Content",
-            "property" => "Property"
+            "property" => "Property",
+            "metaPage" => "Страница",
         ];
+    }
+
+    public function showCreate(): void
+    {
+        $this->resetFields();
+        if (! $this->checkAuth("create")) return;
+
+        if (isset($this->metaPage, $this->filterPage)) {
+            $this->metaPage = $this->filterPage;
+        }
+
+        $this->displayData = true;
+    }
+
+    public function store(): void
+    {
+        if (! $this->checkAuth("create")) return;
+        $this->validate();
+
+        $data = [
+            "name" => $this->name,
+            "content" => $this->content,
+            "property" => $this->property,
+            "separated" => $this->separated ? now() : null,
+        ];
+        if (isset($this->metaPage)) {
+            $data["page"] = $this->metaPage;
+        }
+        if (! empty($this->model ?? null)) {
+            $this->model->metas()->create($data);
+        } else {
+            $metaModelClass = config("metable.customMetaModel") ?? Meta::class;
+            $metaModelClass::query()->create($data);
+        }
+
+        session()->flash("metas-success", __("Meta tag successfully added"));
+        $this->closeData();
     }
 
     public function showEdit(int $metaId): void
@@ -118,7 +160,9 @@ trait MetaActionsTrait
 
     protected function resetFields(): void
     {
-        $this->reset(["name", "content", "property", "metaId"]);
+        $forReset = ["name", "content", "property", "metaId"];
+        if (isset($this->metaPage)) { $forReset[] = "metaPage"; }
+        $this->reset($forReset);
     }
 
     protected function findMeta(): ?MetaModelInterface

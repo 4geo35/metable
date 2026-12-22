@@ -8,6 +8,20 @@
     <x-slot name="content">
         <form wire:submit.prevent="{{ $metaId ? 'update' : 'store' }}"
               class="space-y-indent-half" id="metaDataForm">
+            @if (!empty($hasPage) && empty($metaId))
+                <div>
+                    <label for="metaPage" class="inline-block mb-2">
+                        Страница<span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="metaPage"
+                           class="form-control {{ $errors->has("metaPage") ? "border-danger" : "" }}"
+                           required
+                           wire:loading.attr="disabled"
+                           wire:model="metaPage">
+                    <x-tt::form.error name="metaPage"/>
+                </div>
+            @endif
+
             <div>
                 <label for="metaName" class="inline-block mb-2">
                     Name<span class="text-danger">*</span>

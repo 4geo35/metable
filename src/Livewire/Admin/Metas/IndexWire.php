@@ -22,34 +22,9 @@ class IndexWire extends Component
             ->select("id", "name", "content", "property", "separated")
             ->where("metable_id", $this->model->id)
             ->where("metable_type", $this->model::class)
+            ->orderByRaw("CASE WHEN `name` LIKE 'og:%' THEN 1 ELSE 0 END")
             ->orderBy("name")
             ->get();
         return view('ma::livewire.admin.metas.index-wire', compact("metas"));
-    }
-
-    public function showCreate(): void
-    {
-        $this->resetFields();
-        $check = $this->checkAuth("create");
-        if (! $check) return;
-        $this->displayData = true;
-    }
-
-    public function store(): void
-    {
-        $check = $this->checkAuth("create");
-        if (! $check) return;
-
-        // Валидация
-        $this->validate();
-        $this->model->metas()->create([
-            "name" => $this->name,
-            "content" => $this->content,
-            "property" => $this->property,
-            "separated" => $this->separated ? now() : null,
-        ]);
-
-        session()->flash("metas-success", __("Meta tag successfully added"));
-        $this->closeData();
     }
 }
