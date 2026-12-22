@@ -1,17 +1,22 @@
 <?php
 
 return [
-    "customMetaIndexComponent" => null,
-    "customMetaModel" => null,
-    "customMetaObserver" => null,
-    "customMetaPageComponent" => null,
+    // Settings
     "ogMetas" => [
         "title",
         "type",
         "url",
-        "image",
         "description"
     ],
+
+    // Models
+    "customMetaModel" => null,
+    "customMetaObserver" => null,
+
+    // Wire Components
+    "customMetaIndexComponent" => null,
+    "customMetaPageComponent" => null,
+
     // Policy
     "metaPolicyTitle" => "Управление мета тегами",
     "metaPolicy" => \GIS\Metable\Policies\MetaPolicy::class,

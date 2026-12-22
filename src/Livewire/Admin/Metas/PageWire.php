@@ -22,8 +22,9 @@ class PageWire extends Component
         $metaModelClass = config("metable.customMetaModel") ?? Meta::class;
         $metas = $metaModelClass::query()
             ->whereNotNull("page")
+            ->orderBy("page")
+            ->orderBy("name")
             ->get()
-            ->sortBy("page")
             ->groupBy("page");
         return view('ma::livewire.admin.metas.page-wire', compact("metas"));
     }

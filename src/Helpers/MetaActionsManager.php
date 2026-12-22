@@ -80,12 +80,9 @@ class MetaActionsManager
     {
         $cacheKey = "meta-page:{$page}";
         return Cache::rememberForever($cacheKey, function () use ($page) {
+            $metas = $this->getByPage($page);
+            if (! $metas) { return []; }
             $rendered = [];
-            $metaModelClass = config("metable.customMetaModel") ?? Meta::class;
-            $metas = $metaModelClass::query()
-                ->select("id", "name", "property", "content", "page")
-                ->where("page", $page)
-                ->get();
             foreach ($metas as $meta) {
                 $rendered[] = $meta->clear_render;
             }
