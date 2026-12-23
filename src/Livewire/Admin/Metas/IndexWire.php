@@ -8,9 +8,11 @@ use GIS\Metable\Models\Meta;
 use GIS\Metable\Traits\MetaActionsTrait;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class IndexWire extends Component
 {
+    use WithFileUploads;
     use MetaActionsTrait;
 
     public ShouldMetaInterface $model;
@@ -19,7 +21,6 @@ class IndexWire extends Component
     {
         $metaClass = config("metable.customMetaModel") ?? Meta::class;
         $metas = $metaClass::query()
-            ->select("id", "name", "content", "property", "separated")
             ->where("metable_id", $this->model->id)
             ->where("metable_type", $this->model::class)
             ->orderBy("name")

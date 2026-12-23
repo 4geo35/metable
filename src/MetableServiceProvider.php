@@ -2,6 +2,7 @@
 
 namespace GIS\Metable;
 
+use GIS\Fileable\Traits\ExpandTemplatesTrait;
 use GIS\Metable\Helpers\MetaActionsManager;
 use GIS\Metable\Livewire\Admin\Metas\IndexWire as MetaIndexWire;
 use GIS\Metable\Livewire\Admin\Metas\PageWire as MetaPageWire;
@@ -13,6 +14,7 @@ use Livewire\Livewire;
 
 class MetableServiceProvider extends ServiceProvider
 {
+    use ExpandTemplatesTrait;
     public function register(): void
     {
         $this->loadMigrationsFrom(__DIR__ . "/database/migrations");
@@ -40,9 +42,11 @@ class MetableServiceProvider extends ServiceProvider
 
     private function expandConfiguration(): void
     {
+        $ma = app()->config["metable"];
+        $this->expandTemplates($ma);
+
         $um = app()->config["user-management"];
         $permissions = $um["permissions"];
-        $ma = app()->config["metable"];
         $permissions[] = [
             "title" => $ma["metaPolicyTitle"],
             "policy" => $ma["metaPolicy"],

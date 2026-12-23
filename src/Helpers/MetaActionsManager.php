@@ -41,7 +41,7 @@ class MetaActionsManager
     public function getByName(ShouldMetaInterface $model, string $name): ?Collection
     {
         $metas = $model->metas()
-            ->select("id", "name", "property", "content")
+            ->with("image")
             ->where("name", $name)
             ->get();
         if (! $metas->count()) return null;
@@ -53,7 +53,7 @@ class MetaActionsManager
         $cacheKey = $this->makeCacheKey($model);
         return Cache::rememberForever($cacheKey, function () use ($model) {
             $rendered = [];
-            foreach ($model->metas as $meta) {
+            foreach ($model->metas()->with("image")->get() as $meta) {
                 $rendered[] = $meta->clear_render;
             }
             return $rendered;
@@ -69,7 +69,7 @@ class MetaActionsManager
     {
         $metaModelClass = config("metable.customMetaModel") ?? Meta::class;
         $metas = $metaModelClass::query()
-            ->select("id", "name", "property", "content", "page")
+            ->with("image")
             ->where("page", $page)
             ->get();
         if (! $metas->count()) return null;

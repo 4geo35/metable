@@ -12,8 +12,8 @@
                 </div>
             </div>
 
-            @include("ma::admin.metas.includes.page-table")
-            @include("ma::admin.metas.includes.meta-table-modals", ["hasPage" => true])
+            @include("ma::admin.metas.includes.table", ["grouped" => true])
+            @include("ma::admin.metas.includes.table-modals", ["hasPage" => true])
         </div>
     </div>
 </div>

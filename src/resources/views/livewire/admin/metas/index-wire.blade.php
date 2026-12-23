@@ -14,8 +14,8 @@
                     </div>
                 </div>
 
-                @include("ma::admin.metas.includes.meta-table")
-                @include("ma::admin.metas.includes.meta-table-modals")
+                @include("ma::admin.metas.includes.table")
+                @include("ma::admin.metas.includes.table-modals")
             </div>
         @endcan
     </div>

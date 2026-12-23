@@ -1,10 +1,51 @@
 <x-tt::modal.confirm wire:model="displayDelete">
-    <x-slot name="title">{{ __("Delete meta tag") }}</x-slot>
-    <x-slot name="text">{{ __("It will be impossible to restore the meta tag!") }}</x-slot>
+    <x-slot name="title">Удалить мета тег</x-slot>
+    <x-slot name="text">Будет невозможно восстановить мета тег!</x-slot>
 </x-tt::modal.confirm>
 
+<x-tt::modal.aside wire:model="displayImage">
+    <x-slot name="title">Добавить тэг изображения</x-slot>
+    <x-slot name="content">
+        <form wire:submit.prevent="storeImage" class="space-y-indent-half" id="metaImageForm">
+            @if (!empty($hasPage) && empty($metaId))
+                <div>
+                    <label for="metaPage" class="inline-block mb-2">
+                        Страница<span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="metaPage"
+                           class="form-control {{ $errors->has("metaPage") ? "border-danger" : "" }}"
+                           required
+                           wire:loading.attr="disabled"
+                           wire:model="metaPage">
+                    <x-tt::form.error name="metaPage"/>
+                </div>
+            @endif
+
+            <div>
+                <label for="metaImageFormImage" class="inline-block mb-2">Изображение</label>
+                <input type="file" id="metaImageFormImage"
+                       class="form-control {{ $errors->has('image') ? 'border-danger' : '' }}"
+                       wire:loading.attr="disabled"
+                       wire:model.lazy="image">
+                <x-tt::form.error name="image"/>
+                <div class="text-sm text-info">Файл будет преобразован под размер 1200x630</div>
+            </div>
+
+            <div class="flex items-center space-x-indent-half">
+                <button type="button" class="btn btn-outline-dark" wire:click="closeData">
+                    Отмена
+                </button>
+                <button type="submit" form="metaImageForm" class="btn btn-primary"
+                        wire:loading.attr="disabled">
+                    {{ $metaId ? "Обновить" : "Добавить" }}
+                </button>
+            </div>
+        </form>
+    </x-slot>
+</x-tt::modal.aside>
+
 <x-tt::modal.aside wire:model="displayData">
-    <x-slot name="title">{{ $metaId ? __("Edit meta tag") : __("Add meta tag") }}</x-slot>
+    <x-slot name="title">{{ $metaId ? "Редактировать" : "Добавить" }} мета тег</x-slot>
     <x-slot name="content">
         <form wire:submit.prevent="{{ $metaId ? 'update' : 'store' }}"
               class="space-y-indent-half" id="metaDataForm">

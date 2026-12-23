@@ -2,6 +2,7 @@
 
 namespace GIS\Metable\Models;
 
+use GIS\Fileable\Traits\ShouldImage;
 use GIS\Metable\Interfaces\MetaModelInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Meta extends Model implements MetaModelInterface
 {
     use HasFactory;
+    use ShouldImage;
 
     protected $fillable = [
         "name",

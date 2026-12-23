@@ -7,9 +7,11 @@ use GIS\Metable\Traits\MetaActionsTrait;
 use GIS\TraitsHelpers\Facades\BuilderActions;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class PageWire extends Component
 {
+    use WithFileUploads;
     use MetaActionsTrait;
 
     public string $metaPage = "";
@@ -20,6 +22,7 @@ class PageWire extends Component
     {
         $metaModelClass = config("metable.customMetaModel") ?? Meta::class;
         $metas = $metaModelClass::query()
+            ->with("image")
             ->whereNotNull("page")
             ->when($this->filterPage, fn ($query) => $query->where("page", $this->filterPage))
             ->orderBy("page")
