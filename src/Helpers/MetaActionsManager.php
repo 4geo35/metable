@@ -51,13 +51,25 @@ class MetaActionsManager
     public function renderByModel(ShouldMetaInterface $model): array
     {
         $cacheKey = $this->makeCacheKey($model);
-        return Cache::rememberForever($cacheKey, function () use ($model) {
+        [$rendered, $hasImage] = Cache::rememberForever($cacheKey, function () use ($model) {
             $rendered = [];
+            $hasImage = false;
             foreach ($model->metas()->with("image")->get() as $meta) {
+                if ($meta->image) { $hasImage = true; }
                 $rendered[] = $meta->clear_render;
             }
-            return $rendered;
+            return [$rendered, $hasImage];
         });
+
+        if (!$hasImage) {
+            $url = $model->metaImageUrl();
+            if ($url) {
+                $url = htmlspecialchars($url, ENT_QUOTES, "UTF-8");
+                $rendered[] = '<meta property="og:image" content="' . $url . '">';
+            }
+        }
+
+        return $rendered;
     }
 
     public function forgetByModelCache(ShouldMetaInterface $model): void

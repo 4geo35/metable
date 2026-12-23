@@ -29,4 +29,14 @@ trait ShouldMeta
     {
         return $this->morphMany($this->meta_class, "metable");
     }
+
+    public function metaImageUrl(): ?string
+    {
+        return null;
+    }
+
+    protected function getMetaImageUrlByFileName(string $filename): string
+    {
+        return route("thumb-img", ["template" => "social-meta", "filename" => $filename]);
+    }
 }

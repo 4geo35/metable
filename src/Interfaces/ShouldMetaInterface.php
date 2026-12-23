@@ -8,4 +8,5 @@ interface ShouldMetaInterface
 {
     public function getMetaClassAttribute(): string;
     public function metas(): MorphMany;
+    public function metaImageUrl(): ?string;
 }
